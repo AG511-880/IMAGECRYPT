@@ -1,0 +1,6 @@
+{
+  "appId": "com.carter.imagecrypt",
+  "appName": "IMAGECRYPT",
+  "webDir": "dist",
+  "bundledWebRuntime": false
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#08090d" />
+  <meta name="description" content="Encrypt text into PNG images and decrypt it with a password." />
+  <title>IMAGECRYPT</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand-mark">IC</div>
+      <div class="brand-copy"><strong>IMAGECRYPT</strong><span>PRIVATE IMAGE MESSAGING</span></div>
+      <span class="status"><i></i> LOCAL MODE</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="eyebrow">AES-256-GCM · LSB STEGANOGRAPHY</div>
+        <h1>Hide a message.<br><em>Keep it yours.</em></h1>
+        <p>Encrypt text with a password and embed it inside a PNG image. Decrypt it later with the same password.</p>
+      </section>
+
+      <nav class="tabs" aria-label="Functions">
+        <button class="tab active" data-tab="encrypt">ENCRYPT</button>
+        <button class="tab" data-tab="decrypt">DECRYPT</button>
+      </nav>
+
+      <section class="panel active" id="encrypt-panel">
+        <label class="field-label" for="cover-image">01 / SELECT COVER IMAGE</label>
+        <label class="dropzone" for="cover-image">
+          <span class="drop-icon">＋</span>
+          <strong id="cover-name">Choose an image</strong>
+          <small>JPG, PNG or WEBP · Output is always PNG</small>
+        </label>
+        <input id="cover-image" type="file" accept="image/*" hidden />
+
+        <label class="field-label" for="secret-text">02 / SECRET MESSAGE</label>
+        <textarea id="secret-text" rows="5" maxlength="12000" placeholder="Type the message you want to hide..."></textarea>
+        <div class="counter"><span id="char-count">0</span> / 12,000 characters</div>
+
+        <label class="field-label" for="encrypt-password">03 / ENCRYPTION PASSWORD</label>
+        <input id="encrypt-password" type="password" autocomplete="new-password" placeholder="Use at least 8 characters" />
+        <div class="hint">Your password is never saved or sent to a server.</div>
+
+        <button class="primary" id="encrypt-button">ENCRYPT INTO PNG <span>↗</span></button>
+        <div class="result" id="encrypt-result" aria-live="polite"></div>
+      </section>
+
+      <section class="panel" id="decrypt-panel">
+        <label class="field-label" for="stego-image">01 / SELECT ENCRYPTED PNG</label>
+        <label class="dropzone" for="stego-image">
+          <span class="drop-icon">＋</span>
+          <strong id="stego-name">Choose encrypted PNG</strong>
+          <small>Use the original PNG file without editing or recompressing it</small>
+        </label>
+        <input id="stego-image" type="file" accept="image/png,.png" hidden />
+
+        <label class="field-label" for="decrypt-password">02 / DECRYPTION PASSWORD</label>
+        <input id="decrypt-password" type="password" autocomplete="current-password" placeholder="Enter the original password" />
+
+        <button class="primary" id="decrypt-button">DECRYPT MESSAGE <span>↗</span></button>
+        <div class="result" id="decrypt-result" aria-live="polite"></div>
+        <div class="message-output" id="message-output" hidden>
+          <div class="output-heading">RECOVERED MESSAGE</div>
+          <pre id="recovered-text"></pre>
+          <button class="secondary" id="copy-button">COPY MESSAGE</button>
+        </div>
+      </section>
+
+      <section class="notice">
+        <strong>IMPORTANT</strong>
+        <p>Keep the password and original exported PNG safe. Resizing, cropping, editing, or sending the image through services that recompress it can destroy the hidden data. This app works offline; it does not upload your image or message.</p>
+      </section>
+    </main>
+
+    <footer>IMAGECRYPT <span>·</span> CLIENT-SIDE ENCRYPTION</footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
